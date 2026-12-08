@@ -8,30 +8,34 @@
 
 int main()
 {
-    setlocale(LC_ALL, "Portuguese");
+    system("chcp 1252 > nul");
+    if(setlocale(LC_ALL, "Portuguese_Brazil.1252") == NULL){
+        setlocale(LC_ALL, "Portuguese");
+    }
     setlocale(LC_NUMERIC, "C");
     char op_char[10], op_sair_char[10];
     int op_num, op_sair_num = 0;
 
 
 
-    Veiculo *veiculos = malloc(MAX * sizeof(Veiculo)); //(PRINCIPAL) CRIA O VETOR (QUE PODE SER REALOCADO) ONDE VÃO SER FEITAS TODAS AS BUSCAS E ATERAÇÕES
+    Veiculo *veiculos = malloc(MAX * sizeof(Veiculo)); // (PRINCIPAL) vetor com os dados carregados do arquivo
     if(veiculos == NULL){
-        printf("Sem memória!\n");
+        printf("Sem memoria!\n");
         return 1;
     }
 
-    Veiculo *vetor_secundario = malloc(MAX * sizeof(Veiculo)); //(SECUNDARIO) ESSE VETOR É APENAS PARA OS CARROS CADASTRADOS EM EXECUÇÃO
+    Veiculo *vetor_secundario = malloc(MAX * sizeof(Veiculo)); // (SECUNDARIO) veiculos cadastrados nesta execucao (ainda nao salvos)
 
-    int capacidade=MAX;
-    int qtd_primario = carregar_dados(&veiculos, &capacidade); //CARREGA OS DADOS DO ARQUIVO PARA O VETOR PRINCIPAL E RETORNA A QUANTIDADE
-    int qtd_secundario = 0; //VARIAVEL PARA O VETOR SECUNDÁRIO
+    int capacidade = MAX;
+    int qtd_primario = carregar_dados(&veiculos, &capacidade); // carrega os dados do arquivo para o vetor principal
+    if(qtd_primario < 0) qtd_primario = 0;
+    int qtd_secundario = 0; // quantidade no vetor secundario (pendentes)
 
 
    int sair = 0;
 
 do {
-    mostrar_menu();
+    mostrar_menu(qtd_primario, qtd_secundario);
     fgets(op_char, sizeof(op_char), stdin);
     op_num = atoi(op_char);
     int pos;
@@ -39,117 +43,256 @@ do {
     switch (op_num) {
         case 1:
             system("cls");
-            cadastrar_veiculo(vetor_secundario, &qtd_secundario, veiculos, qtd_primario); //VAISALVANDO NO VETOR SECUNDARIO
+            cadastrar_veiculo(vetor_secundario, &qtd_secundario, veiculos, qtd_primario); // salva no vetor secundario (pendente)
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 2:
-            listar_veiculos(veiculos, qtd_primario); //LISTA SÓ O QUE TÁ NO VETOR PRIMARIO
+            listar_veiculos(veiculos, qtd_primario); // lista o que esta no vetor principal
             break;
 
         case 3:
-            int cod = ler_int("Digite o código: ");
-            pos = busca_por_codigo_v_primario(veiculos, qtd_primario, cod);
-            if(pos!=-1){
-                system("cls");
-                mostrar_veiculo(veiculos[pos]);
-            }else{
             system("cls");
-            printf("\033[31mNenhum veículo  encontrado!\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n");
+            printf("\033[1;44;97m  |               BUSCAR POR CODIGO                  |\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n\n");
+            {
+                int cod = ler_int("Digite o codigo: ");
+                pos = busca_por_codigo_v_primario(veiculos, qtd_primario, cod);
+                if(pos != -1){
+                    system("cls");
+                    printf("\033[1;92mVeiculo encontrado!\033[0m\n");
+                    mostrar_veiculo(veiculos[pos]);
+                } else {
+                    system("cls");
+                    printf("\033[1;91mNenhum veiculo encontrado!\033[0m\n");
+                }
             }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
         case 4:
-            char placa[8];
-            ler_texto("Digite a placa: ", placa, sizeof(placa));
-            transformar_maiusculo(placa);
-            pos = busca_por_placa_v_primario(veiculos, qtd_primario, placa);
-            if(pos!=-1){
-                system("cls");
-                mostrar_veiculo(veiculos[pos]);
-            }else{
             system("cls");
-            printf("\033[31mNenhum veículo  encontrado!\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n");
+            printf("\033[1;44;97m  |               BUSCAR POR PLACA                   |\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n\n");
+            {
+                char placa[8];
+                ler_texto("Digite a placa: ", placa, sizeof(placa));
+                transformar_maiusculo(placa);
+                pos = busca_por_placa_v_primario(veiculos, qtd_primario, placa);
+                if(pos != -1){
+                    system("cls");
+                    printf("\033[1;92mVeiculo encontrado!\033[0m\n");
+                    mostrar_veiculo(veiculos[pos]);
+                } else {
+                    system("cls");
+                    printf("\033[1;91mNenhum veiculo encontrado!\033[0m\n");
+                }
             }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 5:
-            if(!alterar_dados(veiculos, qtd_primario)){
-               carregar_dados(&veiculos, &capacidade);
-            }
+            system("cls");
+            alterar_dados(veiculos, qtd_primario);
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 6:
             system("cls");
-            if(excluir_veiculo(veiculos, &qtd_primario)){
-                carregar_dados(&veiculos, &capacidade);
-            }
+            excluir_veiculo(veiculos, &qtd_primario);
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
         case 7:
-           system("cls");
-           valor_medio(veiculos, qtd_primario);
-           system("pause");
-           system("cls");
+            system("cls");
+            valor_medio(veiculos, qtd_primario);
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 8:
-           void veiculo_maior_valor(Veiculo v[], int qtd);
+            system("cls");
+            if(qtd_primario <= 0){
+                printf("\033[1;91mNenhum veiculo cadastrado!\033[0m\n");
+            } else {
+                veiculo_maior_valor(veiculos, qtd_primario);
+            }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 9:
-            printf("\n\033[1;37m[9] Ordenar veiculos\033[0m\n");
+            system("cls");
+            if(qtd_primario <= 1){
+                printf("\033[1;93mNao ha veiculos suficientes para ordenar.\033[0m\n");
+            } else {
+                printf("\033[94m  +==================================================+\033[0m\n");
+                printf("\033[1;44;97m  |                 ORDENAR VEICULOS                 |\033[0m\n");
+                printf("\033[94m  +==================================================+\033[0m\n");
+                printf("   \033[1;94m1\033[0m. Ordenar por codigo\n");
+                printf("   \033[1;94m2\033[0m. Ordenar por ano\n");
+                printf("   \033[1;94m3\033[0m. Ordenar por valor\n");
+                printf("   \033[1;91m0\033[0m. Voltar\n");
+                printf("\n\033[1;94m  Digite uma opcao:\033[0m ");
+                {
+                    int op_ord = ler_int("");
+                    switch(op_ord){
+                        case 1:
+                            ordenar_por_codigo(veiculos, qtd_primario);
+                            system("cls");
+                            printf("\033[1;92mVeiculos ordenados por codigo com sucesso!\033[0m\n");
+                            salvar_todos(veiculos, qtd_primario);
+                            break;
+                        case 2:
+                            ordenar_por_ano(veiculos, qtd_primario);
+                            system("cls");
+                            printf("\033[1;92mVeiculos ordenados por ano com sucesso!\033[0m\n");
+                            salvar_todos(veiculos, qtd_primario);
+                            break;
+                        case 3:
+                            ordenar_por_valor(veiculos, qtd_primario);
+                            system("cls");
+                            printf("\033[1;92mVeiculos ordenados por valor com sucesso!\033[0m\n");
+                            salvar_todos(veiculos, qtd_primario);
+                            break;
+                        case 0:
+                            system("cls");
+                            break;
+                        default:
+                            system("cls");
+                            printf("\033[1;91mOpcao invalida!\033[0m\n");
+                            break;
+                    }
+                }
+            }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 10:
-            printf("\n\033[1;37m[10] Busca sequencial\033[0m\n");
+            system("cls");
+            printf("\033[94m  +==================================================+\033[0m\n");
+            printf("\033[1;44;97m  |              BUSCA SEQUENCIAL (CODIGO)           |\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n\n");
+            {
+                int c = ler_int("Digite o codigo: ");
+                pos = busca_por_codigo_v_primario(veiculos, qtd_primario, c);
+                if(pos != -1){
+                    system("cls");
+                    printf("\033[1;92mVeiculo encontrado!\033[0m\n");
+                    mostrar_veiculo(veiculos[pos]);
+                } else {
+                    system("cls");
+                    printf("\033[1;91mNenhum veiculo encontrado!\033[0m\n");
+                }
+            }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 11:
-            printf("\n\033[1;37m[11] Busca binaria\033[0m\n");
+            system("cls");
+            printf("\033[94m  +==================================================+\033[0m\n");
+            printf("\033[1;44;97m  |               BUSCA BINARIA (CODIGO)             |\033[0m\n");
+            printf("\033[94m  +==================================================+\033[0m\n\n");
+            {
+                if(qtd_primario <= 0){
+                    printf("\033[1;91mNenhum veiculo cadastrado!\033[0m\n");
+                } else {
+                    int cod_bin = ler_int("Digite o codigo: ");
+                    ordenar_por_codigo(veiculos, qtd_primario);
+                    pos = busca_binaria(veiculos, qtd_primario, cod_bin);
+
+                    system("cls");
+                    if(pos != -1){
+                        printf("\033[1;92mVeiculo encontrado!\033[0m\n");
+                        mostrar_veiculo(veiculos[pos]);
+                    } else {
+                        printf("\033[1;91mNenhum veiculo encontrado!\033[0m\n");
+                    }
+                }
+            }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 12:
-            if (salvar_dados(vetor_secundario, &qtd_secundario) == 1) { //SALVA OS DADOS DO VETOR SECUNDARIO NO ARQUIVO
-                int r = carregar_dados(&veiculos, &capacidade); //ATUALIZA O VETOR PRIMÁRIO
-                if(r>=0) qtd_primario=r;
-                system("cls");
-                printf("\033[32mDados salvos com sucesso!\033[0m\n");
+            system("cls");
+            if (qtd_secundario == 0) {
+                printf("\033[1;93mNao ha dados pendentes para salvar.\033[0m\n");
+            } else if (salvar_dados(vetor_secundario, &qtd_secundario) == 1) { // salva os dados do vetor secundario no arquivo
+                int r = carregar_dados(&veiculos, &capacidade); // atualiza o vetor primario
+                if(r >= 0) qtd_primario = r;
+                printf("\033[1;92mDados salvos com sucesso!\033[0m\n");
                 qtd_secundario = 0;
             } else {
-                system("cls");
-                printf("\033[31mErro ao salvar no arquivo!\033[0m\n");
+                printf("\033[1;91mErro ao salvar no arquivo!\033[0m\n");
             }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 13:
-            //CARREGA DO ARQUIVO PRO VETOR PRIMARIO
-            qtd_primario=carregar_dados(&veiculos, &capacidade);
-            if(qtd_primario!=-1){
-                printf("Dados carregados com sucesso!");
-            }else{
-                qtd_primario=0;
-                printf("Algo deu errado!");
+            system("cls");
+            // recarrega do arquivo para o vetor primario
+            {
+                int r = carregar_dados(&veiculos, &capacidade);
+                if(r >= 0){
+                    qtd_primario = r;
+                    printf("\033[1;92mDados carregados com sucesso!\033[0m\n");
+                } else {
+                    qtd_primario = 0;
+                    printf("\033[1;91mAlgo deu errado ao carregar os dados!\033[0m\n");
+                }
             }
+            printf("\n");
+            system("pause");
+            system("cls");
             break;
 
         case 0:
-            printf("\n\033[1;31mVoce tem certeza que deseja sair?\033[0m\n");
-            printf("\033[31mDigite 1 para sair ou aperte qualquer tecla para ficar: \033[0m");
+            system("cls");
+            if(qtd_secundario > 0){
+                printf("\n\033[1;93mAtencao: ha %d veiculo(s) cadastrado(s) que ainda nao foram salvos!\033[0m\n", qtd_secundario);
+                printf("\033[1;93mSe sair agora, esses dados serao perdidos.\033[0m\n");
+            }
+            printf("\n\033[1;91mVoce tem certeza que deseja sair?\033[0m\n");
+            printf("\033[1;91mDigite 1 para sair ou qualquer outra tecla para voltar: \033[0m");
             fgets(op_sair_char, sizeof(op_sair_char), stdin);
             op_sair_num = atoi(op_sair_char);
 
             if (op_sair_num == 1) {
                 sair = 1;
-                printf("\n\033[36mPrograma encerrado, volte sempre!\033[0m\n\n");
+                printf("\n\033[94mPrograma encerrado, volte sempre!\033[0m\n\n");
             } else {
                 system("cls");
-                printf("\033[32mObrigado por ficar!\033[0m\n");
+                printf("\033[1;92mObrigado por ficar!\033[0m\n");
             }
             break;
 
         default:
-            printf("\n\033[31mOpcao invalida! Tente novamente.\033[0m\n");
+            system("cls");
+            printf("\n\033[1;91mOpcao invalida! Tente novamente.\033[0m\n");
             break;
     }
 } while (!sair);
     free(veiculos);
+    free(vetor_secundario);
     return 0;
 }

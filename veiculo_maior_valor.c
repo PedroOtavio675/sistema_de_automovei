@@ -6,12 +6,25 @@
 #include "funcoes.h"
 
 void veiculo_maior_valor(Veiculo v[], int qtd){
-    int indice=0, m_valor=v[0].valor;
-    for(int i=1;i<qtd; i++){
-        if(m_valor<v[i].valor){
-            m_valor=v[i].valor;
-            indice=i;
+    if(qtd <= 0){
+        printf("\n\033[1;91m    Nenhum veiculo cadastrado!\033[0m\n");
+        return;
+    }
+
+    printf("\n");
+    printf("\033[94m  +==================================================+\033[0m\n");
+    printf("\033[1;44;97m  |             VEICULO DE MAIOR VALOR               |\033[0m\n");
+    printf("\033[94m  +==================================================+\033[0m\n");
+
+    int indice = 0;
+    float m_valor = v[0].valor;
+    for(int i = 1; i < qtd; i++){
+        if(m_valor < v[i].valor){
+            m_valor = v[i].valor;
+            indice = i;
         }
     }
+
+    printf("    \033[97mMaior valor encontrado: \033[1;92mR$ %.2f\033[0m\n", m_valor);
     mostrar_veiculo(v[indice]);
 }

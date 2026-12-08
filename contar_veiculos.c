@@ -6,15 +6,15 @@
 #include "struct_veiculo.h"
 #include "funcoes.h"
 
-//SIMPLISMENTE CONTA QUANTOS CARROS ESTÃO NO ARQUIVO
+// conta quantos veiculos estao no arquivo
 int contar_veiculos(const char *nome_arquivo){
 
  FILE *f = fopen(nome_arquivo, "rb");
- if(f==NULL) return 0;
+ if(f == NULL) return 0;
 
- fseek(f, 0, SEEK_END); //"MANDA O CURSOR PRO FINAL"
- long bytes = ftell(f); //FALA O TAMANHO EM BYTES
+ fseek(f, 0, SEEK_END); // vai para o final
+ long bytes = ftell(f); // tamanho em bytes
  fclose(f);
 
- return (int)(bytes/sizeof(Veiculo));
+ return (int)(bytes / sizeof(Veiculo));
 }

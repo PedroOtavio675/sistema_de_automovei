@@ -7,26 +7,29 @@
 #include "funcoes.h"
 
 
-// OS cadastros ficam salvos em um array de struct e só depois que é usado a opção de salvar eles vão para o arquivo;
+// Os cadastros ficam salvos em um vetor temporario e so vao para o arquivo
+// quando o usuario escolher a opcao "Salvar dados" no menu.
 
 
 
 int cadastrar_veiculo(Veiculo v_secundario[], int *qtd_secundario, Veiculo v_primario[], int qtd_primario) {
     Veiculo novo_veiculo;
-    int invalido;
 
-    printf("\n\033[36m==================================================\033[0m\n");
-    printf("\033[1;36m              CADASTRO DE VEICULO\033[0m\n");
-    printf("\033[36m==================================================\033[0m\n");
-    printf("              Digite 0 para sair\n\n");
+    printf("\n");
+    printf("\033[94m  +==================================================+\033[0m\n");
+    printf("\033[1;44;97m  |               CADASTRO DE VEICULO                |\033[0m\n");
+    printf("\033[94m  +==================================================+\033[0m\n");
+    printf("\033[90m    Dica: digite 0 em qualquer campo para cancelar.\033[0m\n\n");
 
-    if(!formulario(&novo_veiculo, v_primario, qtd_primario, v_secundario, *qtd_secundario, 0)){
-        return 0; // USUARIO CANCELOU
+    if(!formulario(&novo_veiculo, v_primario, qtd_primario, v_secundario, *qtd_secundario, -1)){
+        printf("\n\033[1;93mCadastro cancelado.\033[0m\n");
+        return 0; // usuario cancelou
     }
 
-    v_secundario[*qtd_secundario] = novo_veiculo;    // Grava no vetor global temporario
+    v_secundario[*qtd_secundario] = novo_veiculo;    // grava no vetor temporario
     (*qtd_secundario)++;
 
-    printf("\n\033[32mVeiculo cadastrado com sucesso!\033[0m\n");
+    printf("\n\033[1;92mVeiculo cadastrado com sucesso!\033[0m\n");
+    printf("\033[93mLembre-se de usar a opcao 12 (Salvar dados) para gravar no arquivo.\033[0m\n");
     return 1;
 }

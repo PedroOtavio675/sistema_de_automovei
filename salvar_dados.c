@@ -7,18 +7,18 @@
 #include "funcoes.h"
 
 
-int salvar_dados(Veiculo v[],int *qtd){
-    FILE *f = fopen("veiculos.dat", "ab");  //ABRE O ARQUIVO
+int salvar_dados(Veiculo v[], int *qtd){
+    FILE *f = fopen("veiculos.dat", "ab");  // abre o arquivo para acrescentar
 
-    if(f==NULL) return -1;  // SE NÃO TIVER NADA RETORNA -1
+    if(f == NULL) return -1;
 
-    int gravados = fwrite(v, sizeof(Veiculo), *qtd, f);   //GUARDA OS VEICULOS DO VETOR QUE FICA APENAS OS CADASTRADOS NO MOMENTO NO ARQUIVO BINÁRIO
+    int gravados = fwrite(v, sizeof(Veiculo), *qtd, f);   // grava os veiculos pendentes no arquivo binario
 
-    fclose(f); //FECHA O ARQUIVO
+    fclose(f);
 
-    if(gravados != *qtd) return -1; //SE O NUMERO DE CARROS CADASTRARDOS FOR DIFERENTE DO QUE FOI PEDIDO DEU RUIM E RETORNA -1
+    if(gravados != *qtd) return -1; // se nao gravou tudo, deu erro
 
-    *qtd = 0; //ZERA O CONTADOR PARA NÃO SALVAR REPETIDO
+    *qtd = 0; // zera o contador para nao salvar repetido
 
-    return 1; // SUCESSO
+    return 1; // sucesso
 }
