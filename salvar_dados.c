@@ -12,13 +12,13 @@ int salvar_dados(Veiculo v[], int *qtd){
 
     if(f == NULL) return -1;
 
-    int gravados = fwrite(v, sizeof(Veiculo), *qtd, f);   // grava os veiculos pendentes no arquivo binario
+    int gravados = fwrite(v, sizeof(Veiculo), *qtd, f);   // grava os veículos pendentes no arquivo binário
 
     fclose(f);
 
-    if(gravados != *qtd) return -1; // se nao gravou tudo, deu erro
+    if(gravados != *qtd) return -1; // se não gravou tudo, deu erro
 
-    *qtd = 0; // zera o contador para nao salvar repetido
+    *qtd = 0; // zera o contador para não salvar repetido
 
     return 1; // sucesso
 }

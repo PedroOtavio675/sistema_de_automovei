@@ -6,7 +6,7 @@
 #include "struct_veiculo.h"
 #include "funcoes.h"
 
-// conta quantos veiculos estao no arquivo
+// conta quantos veículos estão no arquivo
 int contar_veiculos(const char *nome_arquivo){
 
  FILE *f = fopen(nome_arquivo, "rb");

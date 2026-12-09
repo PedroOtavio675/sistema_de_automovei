@@ -7,13 +7,13 @@
 
 void veiculo_maior_valor(Veiculo v[], int qtd){
     if(qtd <= 0){
-        printf("\n\033[1;91m    Nenhum veiculo cadastrado!\033[0m\n");
+        printf("\n\033[1;91m    Nenhum veículo cadastrado!\033[0m\n");
         return;
     }
 
     printf("\n");
     printf("\033[94m  +==================================================+\033[0m\n");
-    printf("\033[1;44;97m  |             VEICULO DE MAIOR VALOR               |\033[0m\n");
+    printf("\033[1;44;97m  |             VEÍCULO DE MAIOR VALOR               |\033[0m\n");
     printf("\033[94m  +==================================================+\033[0m\n");
 
     int indice = 0;

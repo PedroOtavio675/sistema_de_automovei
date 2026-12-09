@@ -10,7 +10,7 @@ float ler_float(const char *msg){
   char temporario[32];
   ler_texto(msg, temporario, sizeof(temporario));
 
-  /* aceita virgula como separador decimal (ex: 35000,50) */
+  /* aceita vírgula como separador decimal (ex: 35000,50) */
   for(int i = 0; temporario[i] != '\0'; i++){
       if(temporario[i] == ','){
           temporario[i] = '.';

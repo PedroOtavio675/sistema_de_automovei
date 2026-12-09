@@ -48,9 +48,9 @@ static void celula_valor(float v, int largura)
 void listar_veiculos(Veiculo v[], int qtd){
     system("cls");
 
-    /* larguras das colunas (incluindo espacos internos) */
+    /* larguras das colunas (incluindo espaços internos) */
     int c1 = 5;   /* # */
-    int c2 = 8;   /* Codigo */
+    int c2 = 8;   /* Código */
     int c3 = 10;  /* Placa */
     int c4 = 18;  /* Modelo */
     int c5 = 16;  /* Marca */
@@ -58,12 +58,12 @@ void listar_veiculos(Veiculo v[], int qtd){
     int c7 = 16;  /* Valor */
 
     printf("\n");
-    printf("\033[1;44;97m  ============================  LISTA DE VEICULOS  ============================  \033[0m\n");
-    printf("\033[90m    Total cadastrado: %d veiculo(s)\033[0m\n\n", qtd);
+    printf("\033[1;44;97m  ============================  LISTA DE VEÍCULOS  ============================  \033[0m\n");
+    printf("\033[90m    Total cadastrado: %d veículo(s)\033[0m\n\n", qtd);
 
     if(qtd == 0){
-        printf("\033[1;93m    Nenhum veiculo cadastrado.\033[0m\n");
-        printf("\033[90m    Use a opcao 1 para cadastrar e a opcao 12 para salvar.\033[0m\n\n");
+        printf("\033[1;93m    Nenhum veículo cadastrado.\033[0m\n");
+        printf("\033[90m    Use a opção 1 para cadastrar e a opção 12 para salvar.\033[0m\n\n");
         system("pause");
         system("cls");
         return;
@@ -71,10 +71,10 @@ void listar_veiculos(Veiculo v[], int qtd){
 
     linha_tabela("+", "+", "+", "-", c1, c2, c3, c4, c5, c6, c7);
 
-    /* cabecalho */
+    /* cabeçalho */
     printf("\033[94m  |\033[0m");
     printf("\033[1;97m"); celula_texto("#", c1);      printf("\033[0m\033[94m|\033[0m");
-    printf("\033[1;97m"); celula_texto("Codigo", c2);  printf("\033[0m\033[94m|\033[0m");
+    printf("\033[1;97m"); celula_texto("Código", c2);  printf("\033[0m\033[94m|\033[0m");
     printf("\033[1;97m"); celula_texto("Placa", c3);   printf("\033[0m\033[94m|\033[0m");
     printf("\033[1;97m"); celula_texto("Modelo", c4);  printf("\033[0m\033[94m|\033[0m");
     printf("\033[1;97m"); celula_texto("Marca", c5);   printf("\033[0m\033[94m|\033[0m");
@@ -109,7 +109,7 @@ void listar_veiculos(Veiculo v[], int qtd){
     }
 
     linha_tabela("+", "+", "+", "-", c1, c2, c3, c4, c5, c6, c7);
-    printf("\033[90m    Dica: use as opcoes 3/4/10/11 para ver os detalhes completos de um veiculo.\033[0m\n\n");
+    printf("\033[90m    Dica: use as opções 3/4/10/11 para ver os detalhes completos de um veículo.\033[0m\n\n");
 
     system("pause");
     system("cls");
